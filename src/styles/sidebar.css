@@ -1,0 +1,14 @@
+.sidebar { position:fixed; top:0; left:0; width:var(--sidebar-w); height:100vh; background:var(--bg-card); border-right:1px solid var(--border); display:flex; flex-direction:column; z-index:100; }
+.sidebar-brand { display:flex; align-items:center; gap:12px; padding:24px 20px; border-bottom:1px solid var(--border); }
+.brand-icon { font-size:1.6rem; }
+.brand-name { font-size:1.25rem; font-weight:800; background:var(--gradient-purple); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+.sidebar-nav { flex:1; padding:16px 12px; display:flex; flex-direction:column; gap:4px; }
+.nav-item { display:flex; align-items:center; gap:12px; padding:11px 14px; border-radius:var(--radius-md); color:var(--text-secondary); text-decoration:none; font-size:0.875rem; font-weight:500; transition:all var(--transition); }
+.nav-item:hover { background:var(--bg-hover); color:var(--text-primary); }
+.nav-item.active { background:var(--accent-light); color:var(--accent); font-weight:600; }
+.nav-icon { font-size:1.1rem; width:24px; text-align:center; }
+.sidebar-footer { padding:16px 20px; border-top:1px solid var(--border); }
+.role-badge { display:flex; align-items:center; gap:8px; padding:8px 12px; background:var(--bg-hover); border-radius:var(--radius-sm); }
+.role-dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; }
+.role-text { font-size:0.8rem; font-weight:600; color:var(--text-secondary); }
+@media (max-width:768px) { .sidebar { display:none; } }

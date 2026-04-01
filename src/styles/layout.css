@@ -1,0 +1,4 @@
+.app-root { display:flex; min-height:100vh; background:var(--bg-primary); }
+.main-area { flex:1; margin-left:var(--sidebar-w); display:flex; flex-direction:column; min-height:100vh; }
+.page-content { flex:1; padding:28px 32px; animation:fadeIn 0.35s ease; }
+@media (max-width:768px) { .main-area { margin-left:0; } .page-content { padding:16px; } }

@@ -1,13 +1,109 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+/* ============================================================
+   GLOBAL CSS - FinTrack Finance Dashboard
+   ============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --sidebar-w: 240px;
+  --navbar-h: 70px;
+  --bg-primary: #f0f2f8;
+  --bg-secondary: #ffffff;
+  --bg-card: #ffffff;
+  --bg-hover: #f5f7ff;
+  --border: #e2e8f0;
+  --text-primary: #1a1d2e;
+  --text-secondary: #64748b;
+  --text-muted: #94a3b8;
+  --accent: #6366f1;
+  --accent-light: rgba(99,102,241,0.1);
+  --accent-hover: #4f46e5;
+  --success: #10b981;
+  --danger: #ef4444;
+  --warning: #f59e0b;
+  --info: #3b82f6;
+  --gradient-purple: linear-gradient(135deg,#6366f1,#8b5cf6);
+  --gradient-green: linear-gradient(135deg,#10b981,#059669);
+  --gradient-red: linear-gradient(135deg,#ef4444,#dc2626);
+  --gradient-blue: linear-gradient(135deg,#3b82f6,#2563eb);
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.08);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.12);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --transition: 0.2s ease;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+.dark {
+  --bg-primary: #0f1117;
+  --bg-secondary: #161b27;
+  --bg-card: #1e2335;
+  --bg-hover: #252d42;
+  --border: #2a3352;
+  --text-primary: #e2e8f0;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.3);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.3);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.4);
 }
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  transition: background var(--transition), color var(--transition);
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+/* Utility */
+.badge { display:inline-flex; align-items:center; gap:4px; padding:3px 10px; border-radius:100px; font-size:0.75rem; font-weight:600; }
+.badge-income { background:rgba(16,185,129,0.15); color:#10b981; }
+.badge-expense { background:rgba(239,68,68,0.15); color:#ef4444; }
+
+.btn { display:inline-flex; align-items:center; gap:6px; padding:8px 18px; border-radius:var(--radius-sm); border:none; cursor:pointer; font-size:0.875rem; font-weight:600; font-family:inherit; transition:all var(--transition); }
+.btn-primary { background:var(--gradient-purple); color:#fff; box-shadow:0 4px 14px rgba(99,102,241,0.35); }
+.btn-primary:hover { transform:translateY(-1px); box-shadow:0 6px 18px rgba(99,102,241,0.45); }
+.btn-ghost { background:transparent; color:var(--text-secondary); border:1px solid var(--border); }
+.btn-ghost:hover { background:var(--bg-hover); color:var(--text-primary); }
+.btn-sm { padding:5px 12px; font-size:0.8rem; }
+
+.card { background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius-lg); box-shadow:var(--shadow-md); transition:background var(--transition), border-color var(--transition); }
+.section-title { font-size:1.1rem; font-weight:700; color:var(--text-primary); margin-bottom:16px; }
+
+.empty-state { display:flex; flex-direction:column; align-items:center; justify-content:center; padding:48px 24px; color:var(--text-muted); text-align:center; gap:8px; }
+.empty-state-icon { font-size:3rem; opacity:0.5; }
+
+.amount-income { color:var(--success); font-weight:600; }
+.amount-expense { color:var(--danger); font-weight:600; }
+
+@keyframes fadeIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+.fade-in { animation: fadeIn 0.4s ease forwards; }
+
+/* Form */
+input, select, textarea { font-family:inherit; font-size:0.875rem; background:var(--bg-primary); border:1px solid var(--border); color:var(--text-primary); border-radius:var(--radius-sm); padding:9px 14px; width:100%; transition:border-color var(--transition),box-shadow var(--transition); outline:none; }
+input:focus, select:focus { border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-light); }
+input::placeholder { color:var(--text-muted); }
+label { font-size:0.8rem; font-weight:600; color:var(--text-secondary); margin-bottom:6px; display:block; }
+
+/* Modal */
+.modal-overlay { position:fixed; inset:0; background:rgba(0,0,0,0.6); backdrop-filter:blur(4px); display:flex; align-items:center; justify-content:center; z-index:1000; animation:fadeIn 0.2s ease; padding:20px; }
+.modal { background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius-xl); padding:28px; width:100%; max-width:500px; box-shadow:var(--shadow-lg); animation:fadeIn 0.25s ease; }
+.modal-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:24px; }
+.modal-title { font-size:1.1rem; font-weight:700; color:var(--text-primary); }
+.modal-close { background:none; border:none; cursor:pointer; color:var(--text-muted); font-size:1.4rem; line-height:1; padding:4px; border-radius:6px; }
+.modal-close:hover { color:var(--text-primary); }
+.form-group { margin-bottom:16px; }
+.form-row { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.modal-actions { display:flex; gap:10px; justify-content:flex-end; margin-top:24px; }
+
+@media (max-width:768px) { .form-row { grid-template-columns:1fr; } }
